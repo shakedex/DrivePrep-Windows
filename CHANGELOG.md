@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2026.12.0
 
 The first public version.
 
