@@ -1,0 +1,15 @@
+// The calls to Windows that change a drive. They may be generated here and nowhere else.
+FSCTL_LOCK_VOLUME
+FSCTL_DISMOUNT_VOLUME
+IOCTL_STORAGE_EJECT_MEDIA
+SetVolumeLabel
+SetVolumeMountPoint
+SetFileAttributes
+
+// The pipe to the window
+CreateNamedPipe
+
+// Seeing whose window it is, see OthersPrograms
+LookupPrivilegeValue
+AdjustTokenPrivileges
+SE_DEBUG_NAME

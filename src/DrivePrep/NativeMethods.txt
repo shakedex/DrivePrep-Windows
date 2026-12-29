@@ -1,0 +1,15 @@
+// Windows API calls used by the window. None of them access a drive.
+MessageBox
+MessageBeep
+GetForegroundWindow
+ShutdownBlockReasonCreate
+ShutdownBlockReasonDestroy
+SetThreadExecutionState
+SetWindowSubclass
+DefSubclassProc
+WM_QUERYENDSESSION
+RegisterWindowMessage
+AllowSetForegroundWindow
+ASFW_ANY
+SetForegroundWindow
+SetCurrentProcessExplicitAppUserModelID

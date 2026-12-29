@@ -1,0 +1,93 @@
+<Window x:Class="DrivePrep.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:DrivePrep" xmlns:table="using:DrivePrep.Table" xmlns:dialogs="using:DrivePrep.Dialogs">
+    <Grid x:Name="Root" Background="{ThemeResource DpBg}">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <Grid.KeyboardAccelerators>
+            <KeyboardAccelerator Key="E" Modifiers="Control" Invoked="EjectKey" />
+            <KeyboardAccelerator Key="L" Modifiers="Control" Invoked="ActivityKey" />
+        </Grid.KeyboardAccelerators>
+        <TitleBar x:Name="Bar" />
+
+        <Grid Grid.Row="1" Padding="16,6,16,12">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <Button x:Name="FormatButton" Click="FormatClicked" />
+                <Rectangle Width="1" Height="24" Margin="6,0" Fill="{ThemeResource DpTrack}" />
+                <Button x:Name="IndexingButton" Style="{StaticResource SubtleButtonStyle}" Click="IndexingClicked" />
+                <Button x:Name="FoldersButton" Style="{StaticResource SubtleButtonStyle}">
+                    <Button.Flyout><Flyout x:Name="FoldersFlyout" Placement="BottomEdgeAlignedLeft" Opening="FoldersOpening" /></Button.Flyout>
+                </Button>
+                <Button x:Name="SpeedButton" Style="{StaticResource SubtleButtonStyle}">
+                    <Button.Flyout><MenuFlyout x:Name="Sizes" Placement="BottomEdgeAlignedLeft" /></Button.Flyout>
+                </Button>
+                <Rectangle Width="1" Height="24" Margin="6,0" Fill="{ThemeResource DpTrack}" />
+                <Button x:Name="EjectButton" Style="{StaticResource SubtleButtonStyle}" Click="EjectClicked" />
+                <Button x:Name="ProtectButton" Style="{StaticResource SubtleButtonStyle}" Click="ProtectClicked" />
+                <Button x:Name="MoreButton" Style="{StaticResource SubtleButtonStyle}">
+                    <Button.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                            <MenuFlyoutItem x:Name="MountItem" Text="Mount" Click="MountClicked" />
+                            <MenuFlyoutItem x:Name="CopyItem" Text="Copy Details" Click="CopyClicked" />
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem x:Name="ActivityItem" Text="Activity" KeyboardAcceleratorTextOverride="Ctrl+L" Click="ActivityClicked" />
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem x:Name="UpdateItem" Text="Check for Updates" IsEnabled="False" Click="UpdateClicked" />
+                            <MenuFlyoutItem x:Name="HelpItem" Text="Help" Click="HelpClicked" />
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
+            <TextBlock x:Name="Subtitle" Style="{StaticResource TextSub}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="8,0" AutomationProperties.LiveSetting="Polite" />
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="16,0,16,16" Background="{ThemeResource DpCard}" BorderBrush="{ThemeResource DpLine}" BorderThickness="1" CornerRadius="8">
+            <Grid x:Name="Table">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="36" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <Grid x:Name="LockedBar" Padding="18,8" ColumnSpacing="10" BorderBrush="{ThemeResource DpLine}" BorderThickness="0,0,0,1">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <ContentControl x:Name="LockedIcon" />
+                    <TextBlock Grid.Column="1" Text="Can’t read the protected list. All drives are locked." Style="{StaticResource TextWarn}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Button Grid.Column="2" Content="Show in Explorer" Click="ShowProtectedFile" />
+                </Grid>
+                <Grid Grid.Row="1" Padding="4,0" BorderBrush="{ThemeResource DpLine}" BorderThickness="0,0,0,1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="4*" /><ColumnDefinition Width="24*" /><ColumnDefinition Width="13*" />
+                        <ColumnDefinition Width="8*" /><ColumnDefinition Width="12*" /><ColumnDefinition Width="8*" />
+                        <ColumnDefinition Width="7*" /><ColumnDefinition Width="7*" /><ColumnDefinition Width="17*" />
+                    </Grid.ColumnDefinitions>
+                    <CheckBox x:Name="AllBox" AutomationProperties.Name="Select all" MinWidth="0" Padding="0" VerticalAlignment="Stretch" VerticalContentAlignment="Center" Click="AllClicked">
+                        <CheckBox.RenderTransform><TranslateTransform X="14" /></CheckBox.RenderTransform>
+                    </CheckBox>
+                    <TextBlock Grid.Column="1" Text="Name" Margin="8,0" FontSize="12" Style="{StaticResource TextSub}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="Used" Margin="8,0" FontSize="12" Style="{StaticResource TextSub}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="3" Text="Format" Margin="8,0" FontSize="12" Style="{StaticResource TextSub}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="4" Text="Connection" Margin="8,0" FontSize="12" Style="{StaticResource TextSub}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="5" Text="Indexing" Margin="8,0" FontSize="12" Style="{StaticResource TextSub}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="6" Text="Write MB/s" Margin="8,0" FontSize="12" Style="{StaticResource TextSub}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                    <TextBlock Grid.Column="7" Text="Read MB/s" Margin="8,0" FontSize="12" Style="{StaticResource TextSub}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                    <TextBlock Grid.Column="8" Text="Status" Margin="28,0,8,0" FontSize="12" Style="{StaticResource TextSub}" VerticalAlignment="Center" />
+                </Grid>
+                <!-- Windows' own selection: click for one, Ctrl or Shift for more, arrows, Ctrl+A. -->
+                <ListView x:Name="Rows" Grid.Row="2" SelectionMode="Extended" AutomationProperties.Name="Drives" SelectionChanged="RowsSelected" PreviewKeyDown="RowsKey"
+                          ContainerContentChanging="RowShown">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:DriveItem"><table:DriveRow Item="{x:Bind}" /></DataTemplate>
+                    </ListView.ItemTemplate>
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="MinHeight" Value="0" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions>
+                </ListView>
+            </Grid>
+            <ProgressRing x:Name="Looking" AutomationProperties.Name="Looking for drives" />
+            <StackPanel x:Name="Nothing" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+                <ContentControl x:Name="NothingIcon" HorizontalAlignment="Center" />
+                <TextBlock x:Name="NothingWords" FontSize="20" FontWeight="SemiBold" Style="{StaticResource TextPlain}" HorizontalAlignment="Center" />
+                <Button x:Name="TryAgain" Content="Try Again" HorizontalAlignment="Center" Click="TryAgainClicked" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

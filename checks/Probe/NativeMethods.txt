@@ -1,0 +1,24 @@
+// For starting this tool again without administrator rights.
+SaferCreateLevel
+SaferComputeTokenFromLevel
+SAFER_SCOPEID_MACHINE
+SAFER_LEVELID_NORMALUSER
+SAFER_LEVEL_OPEN
+CreateWellKnownSid
+SetTokenInformation
+TOKEN_MANDATORY_LABEL
+SE_GROUP_INTEGRITY
+CreateProcessAsUser
+STARTUPINFOW
+GetStdHandle
+SetHandleInformation
+WaitForSingleObject
+GetExitCodeProcess
+INFINITE
+STD_HANDLE
+HANDLE_FLAGS
+WELL_KNOWN_SID_TYPE
+
+// Switching a USB port off and on, which is the same to Windows as pulling the plug and putting it back.
+IOCTL_USB_HUB_CYCLE_PORT
+USB_CYCLE_PORT_PARAMS

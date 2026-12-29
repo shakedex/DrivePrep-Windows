@@ -1,0 +1,20 @@
+<UserControl x:Class="DrivePrep.Dialogs.FormatLine" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="Line" Padding="0,12" ColumnSpacing="14" BorderBrush="{ThemeResource DpLine}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="180" />
+        </Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock x:Name="OldNames" FontWeight="SemiBold" MaxWidth="210" />
+                <TextBlock x:Name="Letter" Style="{StaticResource TextSub}" />
+            </StackPanel>
+            <TextBlock x:Name="Model" Style="{StaticResource TextSub}" FontSize="12" />
+        </StackPanel>
+        <TextBlock x:Name="Contents" Grid.Column="1" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular" />
+        <ContentControl x:Name="Arrow" Grid.Column="2" Style="{StaticResource IconSub}" />
+        <StackPanel Grid.Column="3" Spacing="3" VerticalAlignment="Center">
+            <TextBox x:Name="Box" PlaceholderText="New name" TextChanged="Typed" />
+            <TextBlock x:Name="Problem" Style="{StaticResource TextWarn}" FontSize="12" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,10 @@
+DrivePrep includes the following third-party software.
+
+WinSparkle, Copyright (C) 2009-2026 Vaclav Slavik, MIT License
+https://github.com/vslavik/winsparkle/blob/master/COPYING
+
+.NET and System.Management, Copyright (c) .NET Foundation and Contributors, MIT License
+https://github.com/dotnet/dotnet/blob/main/LICENSE.TXT
+
+Windows App SDK and WinUI, Copyright (c) Microsoft Corporation, Microsoft Software License Terms
+https://github.com/microsoft/WindowsAppSDK/blob/main/LICENSE

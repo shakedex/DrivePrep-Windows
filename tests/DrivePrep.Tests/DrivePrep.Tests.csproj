@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.mtp-v2" />
+    <ProjectReference Include="..\..\src\DrivePrep.Model\DrivePrep.Model.csproj" />
+    <Compile Include="..\PrepKit.Tests\Startup.cs;..\PrepKit.Tests\TemporaryFolder.cs" LinkBase="Shared" />
+    <Using Include="Xunit" />
+    <Using Include="PrepKit" />
+    <Using Include="PrepKit.Tests" />
+    <Using Include="System.Collections.Immutable" />
+  </ItemGroup>
+</Project>

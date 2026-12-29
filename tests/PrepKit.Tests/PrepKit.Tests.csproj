@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.mtp-v2" />
+    <ProjectReference Include="..\..\src\PrepKit\PrepKit.csproj" />
+    <ProjectReference Include="..\..\src\PrepKit.Disk\PrepKit.Disk.csproj" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/checks/">
+    <Project Path="checks/Probe/Probe.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/DrivePrep.Helper/DrivePrep.Helper.csproj" />
+    <Project Path="src/DrivePrep.Model/DrivePrep.Model.csproj" />
+    <Project Path="src/DrivePrep/DrivePrep.csproj" />
+    <Project Path="src/PrepKit/PrepKit.csproj" />
+    <Project Path="src/PrepKit.Disk/PrepKit.Disk.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DrivePrep.Tests/DrivePrep.Tests.csproj" />
+    <Project Path="tests/PrepKit.Tests/PrepKit.Tests.csproj" />
+  </Folder>
+</Solution>

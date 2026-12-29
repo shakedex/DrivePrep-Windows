@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.22000.0</TargetPlatformMinVersion>
+    <WindowsSdkPackageVersion>10.0.26100.87</WindowsSdkPackageVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <RootNamespace>DrivePrep</RootNamespace>
+    <ApplicationIcon>Assets\DrivePrep.ico</ApplicationIcon>
+    <Description>DrivePrep</Description>
+    <!-- Where updates come from, and the public half of the key they are signed with. Tests build with their own. -->
+    <UpdateFeed Condition="'$(UpdateFeed)' == ''">https://github.com/shakedex/DrivePrep-Windows/releases/latest/download/appcast.xml</UpdateFeed>
+    <UpdateKey Condition="'$(UpdateKey)' == ''">VtBKDXKiKnj4bXLnXCcccSsKIwsPYTJ9G3p2pFVtyis=</UpdateKey>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Program.cs has its own Main: the check that this computer may run it comes first. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" />
+    <PackageReference Include="WinSparkle" />
+    <AssemblyMetadata Include="UpdateFeed" Value="$(UpdateFeed)" />
+    <AssemblyMetadata Include="UpdateKey" Value="$(UpdateKey)" />
+    <Content Include="Assets\DrivePrep.ico" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="..\DrivePrep.Model\DrivePrep.Model.csproj" />
+    <!-- A program of its own, next to this one. Nothing of it can be called from here. -->
+    <ProjectReference Include="..\DrivePrep.Helper\DrivePrep.Helper.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <Using Include="PrepKit" />
+    <Using Include="Microsoft.UI.Xaml" />
+    <Using Include="Microsoft.UI.Xaml.Controls" />
+  </ItemGroup>
+  <Target Name="PutHelperNextToIt" AfterTargets="Build">
+    <ItemGroup>
+      <HelperFile Include="..\DrivePrep.Helper\bin\$(Configuration)\net11.0-windows\win-x64\*.*" />
+    </ItemGroup>
+    <Error Condition="'@(HelperFile)' == ''" Text="The helper wasn't built" />
+    <Copy SourceFiles="@(HelperFile)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <!-- Publishing leaves out the window's own compiled XAML, and without it the app doesn't start. -->
+  <Target Name="PublishTheWindow" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <WindowFile Include="$(OutDir)$(AssemblyName).pri;$(OutDir)**\*.xbf" />
+      <WindowFile Remove="@(ResolvedFileToPublish->'%(FullPath)')" />
+      <ResolvedFileToPublish Include="@(WindowFile)" RelativePath="%(WindowFile.RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+</Project>

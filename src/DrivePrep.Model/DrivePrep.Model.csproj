@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <RootNamespace>DrivePrep</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PrepKit\PrepKit.csproj" />
+    <Using Include="PrepKit" />
+    <Using Include="System.Collections.Immutable" />
+  </ItemGroup>
+</Project>
