@@ -10,7 +10,6 @@
 main{max-width:46rem;margin:auto;padding:2rem 1.25rem 5rem}
 a{color:inherit;text-underline-offset:.2em}.lang{display:block;width:fit-content;margin-inline-start:auto;padding:.5rem 0}
 h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.5rem 0 1rem}h2{font-size:1.5rem;line-height:1.25;margin:0}
-.lead{font-size:1.25rem}.only{padding:1rem 1.25rem;border-radius:.75rem;background:var(--card);border:1px solid var(--edge)}
 ol.steps{list-style:none;padding:0;margin:3rem 0 0;counter-reset:s}ol.steps>li{counter-increment:s;margin-bottom:3.5rem}
 .head{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}.head::before{content:counter(s);flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--cable);color:#1c1f25;font-weight:700}
 p{margin:0 0 .75rem}figure{margin:0 0 1.75rem}figcaption{margin-bottom:.6rem}
@@ -20,20 +19,18 @@ img{display:block;max-width:100%;height:auto;border-radius:.5rem;box-shadow:0 0 
 <main>
 <a class="lang" href="he.html" lang="he">עברית</a>
 <h1>Install DrivePrep on Windows</h1>
-<p class="lead">Windows will warn you a few times. That’s because DrivePrep isn’t signed: a certificate costs money every year, and the app is free. Here is what to click.</p>
-<p class="only">Download DrivePrep only from <a href="https://github.com/shakedex/DrivePrep-Windows/releases">its GitHub page</a>. If the file came from anywhere else, delete it.</p>
 <ol class="steps">
 <li>
 <div class="head"><h2>Keep the download</h2></div>
-<figure><figcaption>In Edge, point at the message and click <b>…</b></figcaption><img src="pictures/01-more.en.webp" width="340" height="134" alt="In Edge, point at the message and click …"></figure>
+<figure><figcaption>In your browser, point at the message and click <b>…</b></figcaption><img src="pictures/01-more.en.webp" width="340" height="134" alt="In your browser, point at the message and click …"></figure>
 <figure><figcaption>Click <b>Keep</b></figcaption><img src="pictures/02-keep.en.webp" width="475" height="315" alt="Click Keep"></figure>
 <figure><figcaption>Click the small arrow next to <b>Delete</b>, then <b>Keep anyway</b></figcaption><img src="pictures/03-keep-anyway.en.webp" width="316" height="416" alt="Click the small arrow next to Delete, then Keep anyway"></figure>
-<p class="small">Chrome showed no warning when we tried it. If yours does, choose to keep the file.</p>
+<p class="small">If your browser shows no warning, go to step 2.</p>
 </li>
 <li>
 <div class="head"><h2>Open it</h2></div>
 <figure><figcaption>Click <b>Open file</b></figcaption><img src="pictures/04-open.en.webp" width="340" height="141" alt="Click Open file"></figure>
-<p class="small">In Chrome, click the file’s name.</p>
+<p class="small">Or click the file’s name.</p>
 </li>
 <li>
 <div class="head"><h2>Click “More info”</h2></div>
@@ -46,7 +43,6 @@ img{display:block;max-width:100%;height:auto;border-radius:.5rem;box-shadow:0 0 
 <li>
 <div class="head"><h2>Click “Yes”</h2></div>
 <figure><figcaption>Windows asks if DrivePrep may make changes. It needs that to install.</figcaption><img src="pictures/07-yes.en.webp" width="400" height="280" alt="Windows asks if DrivePrep may make changes. It needs that to install."></figure>
-<p class="small">This one is a drawing. The window on your screen looks a little different.</p>
 </li>
 <li>
 <div class="head"><h2>Click “Install”</h2></div>
@@ -54,14 +50,14 @@ img{display:block;max-width:100%;height:auto;border-radius:.5rem;box-shadow:0 0 
 </li>
 <li>
 <div class="head"><h2>Click “Finish”</h2></div>
-<figure><figcaption>DrivePrep opens. You’re done.</figcaption><img src="pictures/09-finish.webp" width="520" height="399" alt="DrivePrep opens. You’re done."></figure>
+<figure><figcaption>DrivePrep opens.</figcaption><img src="pictures/09-finish.webp" width="520" height="399" alt="DrivePrep opens."></figure>
 </li>
 </ol>
 <hr>
 <h2 id="blocked">No “Run anyway”?</h2>
-<p>If you see this window, <b>Smart App Control</b> is on. It blocks every app that has no certificate and that Microsoft doesn’t know yet, and it can’t make an exception for one app.</p>
+<p><b>Smart App Control</b> is blocking DrivePrep.</p>
 <figure><img src="pictures/10-blocked.en.webp" width="474" height="311" alt="No “Run anyway”?"></figure>
-<p>You can turn it off, but then it stops protecting you from other unknown apps too, and DrivePrep only works while it stays off. If you’re not sure, leave it on and don’t install DrivePrep. On a work computer, ask whoever manages it.</p>
+<p>To use DrivePrep, turn it off and leave it off. Windows then stops blocking other unknown apps too.</p>
 <figure><figcaption>Open <b>Windows Security</b> from the Start menu and choose <b>App &amp; browser control</b>. Click <b>Smart App Control settings</b></figcaption><img src="pictures/11-settings.en.webp" width="436" height="299" alt="Open Windows Security from the Start menu and choose App &amp; browser control. Click Smart App Control settings"></figure>
 <figure><figcaption>Choose <b>Off</b>, then open the DrivePrep file again</figcaption><img src="pictures/12-off.en.webp" width="436" height="394" alt="Choose Off, then open the DrivePrep file again"></figure>
 </main>
