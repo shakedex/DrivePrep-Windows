@@ -10,7 +10,6 @@
 main{max-width:46rem;margin:auto;padding:2rem 1.25rem 5rem}
 a{color:inherit;text-underline-offset:.2em}.lang{display:block;width:fit-content;margin-inline-start:auto;padding:.5rem 0}
 h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.5rem 0 1rem}h2{font-size:1.5rem;line-height:1.25;margin:0}
-.lead{font-size:1.25rem}.only{padding:1rem 1.25rem;border-radius:.75rem;background:var(--card);border:1px solid var(--edge)}
 ol.steps{list-style:none;padding:0;margin:3rem 0 0;counter-reset:s}ol.steps>li{counter-increment:s;margin-bottom:3.5rem}
 .head{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}.head::before{content:counter(s);flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--cable);color:#1c1f25;font-weight:700}
 p{margin:0 0 .75rem}figure{margin:0 0 1.75rem}figcaption{margin-bottom:.6rem}
@@ -20,20 +19,18 @@ img{display:block;max-width:100%;height:auto;border-radius:.5rem;box-shadow:0 0 
 <main>
 <a class="lang" href="en.html" lang="en">English</a>
 <h1>התקנת DrivePrep ב־Windows</h1>
-<p class="lead">Windows תציג כמה אזהרות בדרך. זה קורה כי DrivePrep לא חתומה: תעודת חתימה עולה כסף כל שנה, והאפליקציה חינמית. כך מתקינים אותה:</p>
-<p class="only">מורידים את DrivePrep רק מ<a href="https://github.com/shakedex/DrivePrep-Windows/releases">עמוד ה־GitHub שלה</a>. אם הקובץ הגיע ממקום אחר, מוחקים אותו.</p>
 <ol class="steps">
 <li>
 <div class="head"><h2>שומרים את ההורדה</h2></div>
-<figure><figcaption>ב־Edge, עומדים עם העכבר על ההודעה ולוחצים על <b>…</b></figcaption><img src="pictures/01-more.he.webp" width="328" height="134" alt="ב־Edge, עומדים עם העכבר על ההודעה ולוחצים על …"></figure>
+<figure><figcaption>בדפדפן, עומדים עם העכבר על ההודעה ולוחצים על <b>…</b></figcaption><img src="pictures/01-more.he.webp" width="328" height="134" alt="בדפדפן, עומדים עם העכבר על ההודעה ולוחצים על …"></figure>
 <figure><figcaption>לוחצים על <b>שמור</b></figcaption><img src="pictures/02-keep.he.webp" width="475" height="315" alt="לוחצים על שמור"></figure>
 <figure><figcaption>לוחצים על החץ הקטן ליד <b>מחק</b>, ואז על <b>שמור בכל זאת</b></figcaption><img src="pictures/03-keep-anyway.he.webp" width="316" height="416" alt="לוחצים על החץ הקטן ליד מחק, ואז על שמור בכל זאת"></figure>
-<p class="small">ב־Chrome לא הופיעה אזהרה כשניסינו. אם מופיעה אצלכם, בוחרים לשמור את הקובץ.</p>
+<p class="small">אם הדפדפן לא מציג אזהרה, עוברים לשלב 2.</p>
 </li>
 <li>
 <div class="head"><h2>פותחים את הקובץ</h2></div>
 <figure><figcaption>לוחצים על <b>פתח קובץ</b></figcaption><img src="pictures/04-open.he.webp" width="328" height="141" alt="לוחצים על פתח קובץ"></figure>
-<p class="small">ב־Chrome לוחצים על שם הקובץ.</p>
+<p class="small">אפשר גם ללחוץ על שם הקובץ.</p>
 </li>
 <li>
 <div class="head"><h2>לוחצים על ״מידע נוסף״</h2></div>
@@ -48,7 +45,7 @@ img{display:block;max-width:100%;height:auto;border-radius:.5rem;box-shadow:0 0 
 <li>
 <div class="head"><h2>לוחצים על ״כן״</h2></div>
 <figure><figcaption>Windows שואלת אם DrivePrep יכולה לבצע שינויים. היא צריכה את זה כדי להתקין.</figcaption><img src="pictures/07-yes.he.webp" width="400" height="280" alt="Windows שואלת אם DrivePrep יכולה לבצע שינויים. היא צריכה את זה כדי להתקין."></figure>
-<p class="small">זה ציור. החלון אצלכם נראה קצת אחרת. באנגלית: Yes</p>
+<p class="small">ב־Windows באנגלית: Yes</p>
 </li>
 <li>
 <div class="head"><h2>לוחצים על Install</h2></div>
@@ -56,14 +53,14 @@ img{display:block;max-width:100%;height:auto;border-radius:.5rem;box-shadow:0 0 
 </li>
 <li>
 <div class="head"><h2>לוחצים על Finish</h2></div>
-<figure><figcaption>DrivePrep נפתחת. סיימתם.</figcaption><img src="pictures/09-finish.webp" width="520" height="399" alt="DrivePrep נפתחת. סיימתם."></figure>
+<figure><figcaption>DrivePrep נפתחת.</figcaption><img src="pictures/09-finish.webp" width="520" height="399" alt="DrivePrep נפתחת."></figure>
 </li>
 </ol>
 <hr>
 <h2 id="blocked">אין כפתור ״הפעל בכל מקרה״?</h2>
-<p>אם זה החלון שמופיע, <b>בקרת אפליקציות חכמה</b> פועלת. היא חוסמת כל אפליקציה שאין לה תעודת חתימה ושמיקרוסופט עוד לא מכירה, ואי אפשר להחריג אפליקציה אחת.</p>
+<p><b>בקרת אפליקציות חכמה</b> חוסמת את DrivePrep.</p>
 <figure><img src="pictures/10-blocked.he.webp" width="474" height="334" alt="אין כפתור ״הפעל בכל מקרה״?"></figure>
-<p>אפשר לכבות אותה, אבל אז היא מפסיקה להגן גם מפני אפליקציות לא מוכרות אחרות, ו־DrivePrep תעבוד רק כל עוד היא כבויה. אם אתם לא בטוחים, השאירו אותה פועלת ואל תתקינו את DrivePrep. במחשב של העבודה, שאלו את מי שמנהל אותו.</p>
+<p>כדי להשתמש ב־DrivePrep, מכבים אותה ומשאירים אותה כבויה. Windows תפסיק לחסום גם אפליקציות לא מוכרות אחרות.</p>
 <figure><figcaption>פותחים את <b>אבטחת Windows</b> מתפריט התחל ובוחרים <b>בקרת אפליקציות ודפדפן</b>. לוחצים על <b>הגדרות בקרת אפליקציות חכמה</b></figcaption><img src="pictures/11-settings.he.webp" width="436" height="299" alt="פותחים את אבטחת Windows מתפריט התחל ובוחרים בקרת אפליקציות ודפדפן. לוחצים על הגדרות בקרת אפליקציות חכמה"></figure>
 <figure><figcaption>בוחרים <b>כבוי</b>, ופותחים שוב את הקובץ של DrivePrep</figcaption><img src="pictures/12-off.he.webp" width="436" height="394" alt="בוחרים כבוי, ופותחים שוב את הקובץ של DrivePrep"></figure>
 </main>
